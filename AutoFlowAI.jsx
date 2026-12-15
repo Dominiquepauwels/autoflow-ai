@@ -65,7 +65,52 @@ html,body{margin:0;background:var(--bg);color:var(--ink)}
 .sheet{background:#fff;color:#1a1d22;border-radius:6px;box-shadow:0 20px 60px #0008;position:relative;overflow:hidden}
 .sheet .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 90px/1 'Barlow Condensed';color:#0000000b;transform:rotate(-24deg)}
 .sheet table{width:100%;border-collapse:collapse}.sheet td{padding:6px 0;border-bottom:1px solid #e5e7eb;vertical-align:top}
-@media (prefers-reduced-motion:reduce){.spin,.flash input,.pop,.rise{animation:none}}
+.wcwrap{overflow-x:auto;border-radius:10px}
+.wc{min-width:960px;position:relative;background:#eef1f4;color:#1f2933;font:13px/1.35 "Segoe UI",Tahoma,Arial,sans-serif;border:1px solid #8fa1b5;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px #0007}
+.wc-title{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;background:linear-gradient(#3d5a7c,#2c4562);color:#fff}
+.wc-logo{width:20px;height:20px;border-radius:4px;background:#f59e0b;color:#2c4562;display:grid;place-items:center;font-weight:800}
+.wc-sim{background:#ffffff26;border:1px solid #ffffff55;border-radius:99px;padding:0 8px;font-size:12px}
+.wc-menu{display:flex;background:#e3e7ec;border-bottom:1px solid #c8cfd8;padding:3px 6px 0}
+.wc-menu span{padding:6px 14px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0}
+.wc-menu span.on{background:#fff;border-color:#c8cfd8;font-weight:600}
+.wc-menu span.hov{background:#dbeafe}
+.wc-body{display:grid;grid-template-columns:180px minmax(0,1fr);height:500px}
+.wc-side{background:#e8ecf1;border-right:1px solid #c8cfd8;padding:8px}
+.wc-side-h{font-weight:700;color:#2c4562;margin:2px 4px 6px}
+.wc-side-i{padding:5px 8px;border-radius:3px;color:#3e4c59}
+.wc-side-i.on{background:#2c4562;color:#fff}
+.wc-content{display:flex;flex-direction:column;min-width:0}
+.wc-tool{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5dbe2;min-height:40px}
+.wc-tool .wc-f{display:block;margin:0;width:170px}.wc-tool .wc-f label{display:none}
+.wc-sep{width:1px;height:22px;background:#d5dbe2;margin:0 6px}
+.wc-mut{color:#6b7785}
+.wc-btn{border:1px solid #aeb8c4;background:linear-gradient(#fff,#e6ebf0);padding:3px 11px;border-radius:3px;white-space:nowrap}
+.wc-btn.on{border-color:#2563eb;background:#dbeafe}
+.wc-main{padding:12px;overflow:hidden;flex:1}
+.wc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.wc-pan{background:#fff;border:1px solid #d0d7df;border-radius:4px;padding:10px 12px}
+.wc-pan h4{margin:0 0 8px;font-size:13px;color:#2c4562}.wc-pan h4.mt-3{margin-top:14px}
+.wc-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.wc-breed{grid-column:1/-1}
+.wc-f{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:6px;margin-bottom:5px}
+.wc-f label{color:#52606d}
+.wc-in{border:1px solid #b6c0cb;background:#fff;min-height:24px;padding:2px 7px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc-in.on{border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}
+.wc-in.on::after{content:"";display:inline-block;width:1px;height:14px;background:#111;margin-left:1px;vertical-align:-2px;animation:wcb 1s steps(1) infinite}
+@keyframes wcb{50%{opacity:0}}
+.wc-flash{animation:wcf 1.2s ease-out}@keyframes wcf{0%{background:#fde68a}100%{background:transparent}}
+.wc-tab{border:1px solid #d0d7df;margin:10px 0}
+.wc-tr{display:grid;grid-template-columns:1fr 160px;gap:8px;padding:5px 8px;border-top:1px solid #e5e9ee;min-height:28px}
+.wc-tr span:last-child{text-align:right}
+.wc-th{background:#eef1f4;font-weight:600;border-top:0}
+.wc-tot{max-width:520px;margin-left:auto}
+.wc-status{display:flex;justify-content:space-between;padding:4px 10px;background:#e3e7ec;border-top:1px solid #c8cfd8;color:#52606d;font-size:12px}
+.wc-toast{position:absolute;right:18px;bottom:40px;background:#166534;color:#fff;padding:9px 14px;border-radius:4px;box-shadow:0 6px 20px #0003;z-index:6}
+.wc-cur{position:absolute;left:0;top:0;pointer-events:none;transition-property:transform;transition-timing-function:cubic-bezier(.3,.7,.3,1);z-index:7}
+.wc-cur svg{transition:transform .12s}.wc-cur.druk svg{transform:scale(.8)}
+.wc-eind{position:absolute;inset:34px 0 0;background:#0b1220a6;display:grid;place-items:center;z-index:8}
+.wc-eind-k{background:#fff;color:#141920;border-radius:12px;padding:20px 24px;min-width:320px}
+@media (prefers-reduced-motion:reduce){.spin,.flash input,.pop,.rise,.wc-flash,.wc-in.on::after{animation:none}.wc-cur{transition:none}}
 `;
 
 /* ---------- hulpfuncties ---------- */
@@ -130,11 +175,11 @@ const DEMO = {
     ],
   },
   inkoop: {
-    voertuig: { merk: "TOYOTA", model: "COROLLA TOURING SPORTS", bouwjaar: "2020", brandstof: "Benzine / Elektriciteit", apk: "02-09-2027", catalogusprijs: 31495, kleur: "WIT" },
-    dossier: { kenteken: "J-917-NB", meldcode: "0937", km: "86.540", regeling: "marge", prijs: "17.500", naam: "Henk Oude Luttikhuis", adres: "Grotestraat 45", postcode: "7607 CK", plaats: "Almelo", rijbewijs: "", iban: "NL91 ABNA 0417 1643 00", email: "h.oudeluttikhuis@voorbeeld.nl" },
+    voertuig: { merk: "TOYOTA", model: "COROLLA", bouwjaar: "2020", brandstof: "Elektriciteit / Benzine", apk: "01-05-2028", catalogusprijs: 42205, kleur: "GROEN" },
+    dossier: { kenteken: "H-180-RF", meldcode: "0937", km: "86.540", regeling: "marge", prijs: "17.500", naam: "Henk Oude Luttikhuis", adres: "Grotestraat 45", postcode: "7607 CK", plaats: "Almelo", rijbewijs: "", iban: "NL91 ABNA 0417 1643 00", email: "h.oudeluttikhuis@voorbeeld.nl" },
     files: [
-      { naam: "Inruilcontract_J917NB.pdf", grootte: 156672, soort: "contract" },
-      { naam: "ID_verkoper.png", grootte: 734208, soort: "id" },
+      { naam: "Inkoopcontract_H180RF.pdf", grootte: 67700, soort: "contract" },
+      { naam: "Rijbewijs_verkoper_SPECIMEN.png", grootte: 480000, soort: "id" },
     ],
   },
 };
@@ -147,10 +192,16 @@ const OFFLINE_VLOOT = [
 
 /* Claude-extractie via eigen serverfunctie (sleutel blijft op de server) */
 const EXTRACT_URL = (typeof window !== "undefined" && window.AUTOFLOW_EXTRACT_URL) || "/api/extract";
-const VOORBEELDBESTANDEN = [
-  ["voorbeeld-documenten/Koopcontract_K705SX.pdf", "Koopcontract (PDF)"],
-  ["voorbeeld-documenten/Rijbewijs_koper_SPECIMEN.png", "Rijbewijs (specimen)"],
-];
+const VOORBEELDBESTANDEN = {
+  verkoop: [
+    ["voorbeeld-documenten/Koopcontract_K705SX.pdf", "Koopcontract (PDF)"],
+    ["voorbeeld-documenten/Rijbewijs_koper_SPECIMEN.png", "Rijbewijs koper (specimen)"],
+  ],
+  inkoop: [
+    ["voorbeeld-documenten/Inkoopcontract_H180RF.pdf", "Inkoopcontract (PDF)"],
+    ["voorbeeld-documenten/Rijbewijs_verkoper_SPECIMEN.png", "Rijbewijs verkoper (specimen)"],
+  ],
+};
 const leesBase64 = (f) =>
   new Promise((ok, nok) => {
     const r = new FileReader();
@@ -308,6 +359,7 @@ export default function AutoFlowAI() {
   const [st, setSt] = useState({ verkoop: leeg(), inkoop: leeg() });
   const [bespaard, setBespaard] = useState(0);
   const [doc, setDoc] = useState(false);
+  const [wincar, setWincar] = useState(false);
   const [flash, setFlash] = useState(0);
   const [sleep, setSleep] = useState(false);
   const [gekopieerd, setGekopieerd] = useState(false);
@@ -600,7 +652,7 @@ export default function AutoFlowAI() {
 
           <div className="text-[13px] mut -mt-2">
             Voorbeeldbestanden:{" "}
-            {VOORBEELDBESTANDEN.map(([href, label], i) => (
+            {VOORBEELDBESTANDEN[modus].map(([href, label], i) => (
               <span key={href}>{i ? " · " : ""}<a href={href} target="_blank" rel="noreferrer" className="underline" style={{ color: "var(--blue)" }}>{label}</a></span>
             ))}
           </div>
@@ -799,7 +851,10 @@ export default function AutoFlowAI() {
                   <div className="bar mt-1" style={{ background: "#4ade80", width: "6%" }} />
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <button className="btn w-full mt-4" style={{ background: "#f6c300", color: "#111", minHeight: 52, fontSize: 17 }} onClick={() => setWincar(true)}>
+                ▶ Bekijk hoe het in WinCar komt
+              </button>
+              <div className="mt-2 flex flex-wrap gap-2">
                 <button className="btn" style={{ background: "#fff", color: "#14532d" }} onClick={() => setDoc(true)}>
                   <Ico n="doc" s={18} /> {M.knop}
                 </button>
@@ -816,9 +871,390 @@ export default function AutoFlowAI() {
         Demo-omgeving · kentekengegevens komen live uit RDW Open Data en documenten worden door Claude uitgelezen; de handelingen in RDW-portaal, ORB en WinCar worden in deze demo gesimuleerd · voorbeeld-dossiers zijn fictief.
       </footer>
 
+      {wincar && s.run.codes && (
+        <WinCarSim modus={modus} d={d} v={v} c={s.run.codes} sluit={() => setWincar(false)} />
+      )}
+
       {doc && s.run.codes && (
         <Document modus={modus} d={d} v={v} c={s.run.codes} sluit={() => setDoc(false)} kopieer={kopieer} gekopieerd={gekopieerd} />
       )}
+    </div>
+  );
+}
+
+/* ---------- WinCar-simulatie (afspelen + doorklikken) ---------- */
+const WC_MENU = ["Relaties", "Voorraad", "Verkoop", "Inkoop", "Werkplaats", "Archief", "Rapportages"];
+const vandaag = () => new Date().toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+function wcScenes(modus, d, v, c) {
+  const vk = modus === "verkoop";
+  const auto = v ? `${v.merk} ${v.model}` : "Voertuig";
+  const p = getal(d.prijs);
+  const relnr = vk ? "10482" : "10483";
+  const rel = `${relnr} · ${d.naam}`;
+  const dat = vandaag();
+  const rdw = { merk: v?.merk || "—", model: v?.model || "—", bouwjaar: v?.bouwjaar || "—", brandstof: v?.brandstof || "—", kleur: v?.kleur || "—", catalogus: eur(v?.catalogusprijs) };
+  const achternaam = d.naam.trim().split(/\s+/).slice(-1)[0] || d.naam;
+  const totalen =
+    d.regeling === "btw"
+      ? { excl: eur(p / 1.21, 2), btw: eur(p - p / 1.21, 2), totaal: eur(p, 2), regeling: "BTW-auto · 21%" }
+      : { excl: eur(p, 2), btw: "n.v.t.", totaal: eur(p, 2), regeling: "Margeregeling (art. 28b Wet OB)" };
+
+  return [
+    {
+      id: "relatie", titel: vk ? "Klantkaart koper" : "Relatie verkoper", menu: "Relaties", scherm: "relatie",
+      acties: [
+        { t: "klik", el: "menu-Relaties" },
+        { t: "typ", veld: "zoek", w: achternaam },
+        { t: "klik", el: "btn-zoek", zet: { zoekres: "Geen relatie gevonden" } },
+        { t: "klik", el: "btn-nieuw", zet: { nieuw: true, soort: vk ? "Klant (particulier)" : "Leverancier (particulier)", relnr: "(nieuw)" } },
+        { t: "typ", veld: "naam", w: d.naam },
+        { t: "typ", veld: "adres", w: d.adres },
+        { t: "typ", veld: "postcode", w: d.postcode },
+        { t: "typ", veld: "plaats", w: d.plaats },
+        { t: "typ", veld: "email", w: d.email },
+        vk ? { t: "typ", veld: "rijbewijs", w: d.rijbewijs } : { t: "typ", veld: "iban", w: d.iban },
+        { t: "klik", el: "btn-opslaan", zet: { relnr } },
+        { t: "toast", w: `Relatie ${relnr} opgeslagen` },
+      ],
+    },
+    vk
+      ? {
+          id: "voertuig", titel: "Autokaart bijwerken", menu: "Voorraad", scherm: "voertuig",
+          acties: [
+            { t: "klik", el: "menu-Voorraad" },
+            { t: "typ", veld: "zoekkenteken", w: d.kenteken },
+            { t: "klik", el: "btn-open", zet: { ...rdw, kenteken: d.kenteken, meldcode: d.meldcode, kaartnr: "WC-08713", status: "Voorraad", vraagprijs: eur(p) } },
+            { t: "typ", veld: "km", w: d.km },
+            { t: "zet", v: { status: "Verkocht" } },
+            { t: "typ", veld: "relatie", w: rel },
+            { t: "zet", v: { rdwstatus: "Tenaamgesteld op naam koper", rdwcode: c.tn, rdwdatum: dat, voorraad: "Afgemeld uit bedrijfsvoorraad" } },
+            { t: "klik", el: "btn-opslaan" },
+            { t: "toast", w: `Autokaart ${d.kenteken} bijgewerkt` },
+          ],
+        }
+      : {
+          id: "voertuig", titel: "Nieuwe autokaart", menu: "Voorraad", scherm: "voertuig",
+          acties: [
+            { t: "klik", el: "menu-Voorraad" },
+            { t: "klik", el: "btn-nieuw", zet: { status: "Nieuw", kaartnr: "(nieuw)" } },
+            { t: "typ", veld: "kenteken", w: d.kenteken },
+            { t: "klik", el: "btn-rdw", zet: rdw },
+            { t: "typ", veld: "meldcode", w: d.meldcode },
+            { t: "typ", veld: "km", w: d.km },
+            { t: "typ", veld: "inkoopprijs", w: eur(p) },
+            { t: "typ", veld: "relatie", w: rel },
+            { t: "zet", v: { status: "Voorraad (inkoop)", rdwstatus: "Opgenomen in bedrijfsvoorraad", rdwcode: c.vw, rdwdatum: dat, voorraad: "Aangemeld (ORB)" } },
+            { t: "klik", el: "btn-opslaan", zet: { kaartnr: c.kaart } },
+            { t: "toast", w: `Autokaart ${c.kaart} aangemaakt` },
+          ],
+        },
+    {
+      id: "factuur", titel: vk ? "Verkoopfactuur" : "Inkoopfactuur", menu: vk ? "Verkoop" : "Inkoop", scherm: "factuur",
+      acties: [
+        { t: "klik", el: vk ? "menu-Verkoop" : "menu-Inkoop" },
+        { t: "klik", el: "btn-nieuw", zet: { factnr: c.fact, datum: dat, fstatus: "Concept" } },
+        { t: "typ", veld: "frelatie", w: rel },
+        { t: "zet", v: { regel: `${auto} · ${d.kenteken} · ${d.km} km`, bedrag: totalen.excl } },
+        { t: "zet", v: { regeling: totalen.regeling, excl: totalen.excl, btw: totalen.btw, totaal: totalen.totaal } },
+        vk ? { t: "zet", v: { betaling: "Aanbetaling verwerkt · restant bij aflevering" } } : { t: "zet", v: { betaling: `Overmaken naar ${d.iban}` } },
+        { t: "klik", el: "btn-boeken", zet: { fstatus: "Geboekt" } },
+        { t: "toast", w: `${vk ? "Verkoopfactuur" : "Inkoopfactuur"} ${c.fact} geboekt` },
+      ],
+    },
+    {
+      id: "dossier", titel: "Digitaal autodossier", menu: "Archief", scherm: "dossier",
+      acties: [
+        { t: "klik", el: "menu-Archief", zet: { kop: `Autodossier ${d.kenteken} · ${auto}` } },
+        { t: "zet", v: { docs: [vk ? "Koopcontract (PDF)" : "Inkoopcontract (PDF)"] } },
+        { t: "zet", v: { docs: [vk ? "Koopcontract (PDF)" : "Inkoopcontract (PDF)", vk ? "Rijbewijs koper (scan)" : "Legitimatie verkoper (scan)"] } },
+        { t: "zet", v: { docs: [vk ? "Koopcontract (PDF)" : "Inkoopcontract (PDF)", vk ? "Rijbewijs koper (scan)" : "Legitimatie verkoper (scan)", vk ? "Tenaamstellingsverslag (PDF)" : `Vrijwaringsbewijs ${c.vw} (PDF)`] } },
+        { t: "zet", v: { docs: [vk ? "Koopcontract (PDF)" : "Inkoopcontract (PDF)", vk ? "Rijbewijs koper (scan)" : "Legitimatie verkoper (scan)", vk ? "Tenaamstellingsverslag (PDF)" : `Vrijwaringsbewijs ${c.vw} (PDF)`, `${vk ? "Verkoopfactuur" : "Inkoopfactuur"} ${c.fact} (PDF)`] } },
+        { t: "klik", el: "btn-mail", zet: { mail: vk ? `Factuur en verslag klaar om te mailen naar ${d.email}` : `Vrijwaring klaar om te mailen naar ${d.email}` } },
+        { t: "toast", w: "Dossier compleet" },
+      ],
+    },
+  ];
+}
+
+function eindstand(sc) {
+  const o = {};
+  sc.acties.forEach((a) => {
+    if (a.t === "typ") o[a.veld] = a.w;
+    if (a.t === "zet") Object.assign(o, a.v);
+    if (a.t === "klik" && a.zet) Object.assign(o, a.zet);
+  });
+  return o;
+}
+
+function WcVeld({ k, label, vals, actief, breed }) {
+  const w = vals[k] ?? "";
+  const fl = vals._flash && vals._flash[k];
+  return (
+    <div className={`wc-f ${breed ? "wc-breed" : ""}`}>
+      <label>{label}</label>
+      <div key={fl || 0} data-wc={`f-${k}`} className={`wc-in ${actief === `f-${k}` ? "on" : ""} ${fl ? "wc-flash" : ""}`}>{w}</div>
+    </div>
+  );
+}
+
+function WcScherm({ sc, vals, actief, modus }) {
+  const vk = modus === "verkoop";
+  const V = (k, label, breed) => <WcVeld k={k} label={label} vals={vals} actief={actief} breed={breed} />;
+  const B = (id, label) => <span data-wc={`btn-${id}`} className={`wc-btn ${actief === `btn-${id}` ? "on" : ""}`}>{label}</span>;
+  if (sc.scherm === "relatie")
+    return (
+      <>
+        <div className="wc-tool">{B("nieuw", "Nieuw")}{B("opslaan", "Opslaan")}<span className="wc-sep" />Zoek relatie {V("zoek", "")}{B("zoek", "Zoeken")}<span className="wc-mut">{vals.zoekres || ""}</span></div>
+        <div className="wc-main">
+          <div className="wc-pan">
+            <h4>Relatiekaart {vals.relnr ? `· ${vals.relnr}` : ""}</h4>
+            <div className="wc-grid">
+              {V("soort", "Soort relatie")}{V("naam", "Naam", true)}{V("adres", "Adres", true)}{V("postcode", "Postcode")}{V("plaats", "Plaats")}{V("email", "E-mail", true)}
+              {vk ? V("rijbewijs", "Rijbewijsnr.") : V("iban", "IBAN")}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  if (sc.scherm === "voertuig")
+    return (
+      <>
+        <div className="wc-tool">{B("nieuw", "Nieuw")}{B("opslaan", "Opslaan")}<span className="wc-sep" />Kenteken {V("zoekkenteken", "")}{B("open", "Openen")}{B("rdw", "RDW-gegevens ophalen")}</div>
+        <div className="wc-main wc-two">
+          <div className="wc-pan">
+            <h4>Autokaart {vals.kaartnr ? `· ${vals.kaartnr}` : ""}</h4>
+            {V("kenteken", "Kenteken")}{V("merk", "Merk")}{V("model", "Model")}{V("bouwjaar", "Bouwjaar")}{V("brandstof", "Brandstof")}{V("kleur", "Kleur")}{V("meldcode", "Meldcode")}{V("km", "Km-stand")}
+          </div>
+          <div className="wc-pan">
+            <h4>Prijzen &amp; status</h4>
+            {V("catalogus", "Catalogusprijs")}{vk ? V("vraagprijs", "Verkoopprijs") : V("inkoopprijs", "Inkoopprijs")}{V("status", "Status")}{V("relatie", vk ? "Koper" : "Leverancier")}
+            <h4 className="mt-3">RDW</h4>
+            {V("rdwstatus", "RDW-status")}{V("rdwcode", vk ? "Tenaamst.code" : "Vrijwaringsnr.")}{V("rdwdatum", "Datum")}{V("voorraad", "Bedrijfsvoorraad")}
+          </div>
+        </div>
+      </>
+    );
+  if (sc.scherm === "factuur")
+    return (
+      <>
+        <div className="wc-tool">{B("nieuw", "Nieuwe factuur")}{B("boeken", "Boeken")}<span className="wc-sep" /><span className="wc-mut">{vk ? "Verkoopfacturen" : "Inkoopfacturen"}</span></div>
+        <div className="wc-main">
+          <div className="wc-pan">
+            <h4>{vk ? "Verkoopfactuur" : "Inkoopfactuur"} {vals.factnr ? `· ${vals.factnr}` : ""}</h4>
+            <div className="wc-grid">{V("datum", "Datum")}{V("fstatus", "Status")}{V("frelatie", vk ? "Debiteur" : "Crediteur", true)}{V("regeling", "Regeling", true)}</div>
+            <div className="wc-tab">
+              <div className="wc-tr wc-th"><span>Omschrijving</span><span>Bedrag</span></div>
+              <div className="wc-tr"><span data-wc="f-regel" className={vals._flash?.regel ? "wc-flash" : ""} key={vals._flash?.regel || 0}>{vals.regel || ""}</span><span>{vals.bedrag || ""}</span></div>
+              <div className="wc-tr"><span /><span /></div>
+            </div>
+            <div className="wc-tot">
+              {V("excl", vk && vals.regeling?.startsWith("BTW") ? "Excl. BTW" : "Subtotaal")}{V("btw", "BTW")}{V("totaal", "Totaal")}{V("betaling", "Betaling", true)}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  return (
+    <>
+      <div className="wc-tool">{B("mail", "E-mail klaarzetten")}<span className="wc-sep" /><span className="wc-mut">Documentarchief</span></div>
+      <div className="wc-main">
+        <div className="wc-pan">
+          <h4>{vals.kop || "Autodossier"}</h4>
+          <div className="wc-tab">
+            <div className="wc-tr wc-th"><span>Document</span><span>Toegevoegd</span></div>
+            {(vals.docs || []).map((x, i) => (
+              <div className="wc-tr wc-flash" key={x}><span>{x}</span><span>{vandaag()} · AutoFlow</span></div>
+            ))}
+          </div>
+          <div className="mt-3">{V("mail", "E-mail", true)}</div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function WinCarSim({ modus, d, v, c, sluit }) {
+  const scenes = React.useMemo(() => wcScenes(modus, d, v, c), [modus, d, v, c]);
+  const [pos, setPos] = useState({ s: 0, a: 0 });
+  const [vals, setVals] = useState({});
+  const [spelen, setSpelen] = useState(true);
+  const [snel, setSnel] = useState(1);
+  const [actief, setActief] = useState(null);
+  const [druk, setDruk] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [klaar, setKlaar] = useState(false);
+  const [verberg, setVerberg] = useState(false);
+  const [cur, setCur] = useState({ x: 480, y: 260 });
+  const win = React.useRef(null);
+  const sc = scenes[Math.min(pos.s, scenes.length - 1)];
+
+  const zetV = (id, o, flash = true) =>
+    setVals((p) => {
+      const oud = p[id] || {};
+      const f = flash ? Object.fromEntries(Object.keys(o).map((k) => [k, Date.now() + Math.random()])) : {};
+      return { ...p, [id]: { ...oud, ...o, _flash: { ...(oud._flash || {}), ...f } } };
+    });
+
+  useEffect(() => {
+    if (!spelen || klaar) return;
+    let stop = false;
+    const w = (ms) => new Promise((r) => setTimeout(r, ms / snel));
+    (async () => {
+      const s = scenes[pos.s];
+      const a = s.acties[pos.a];
+      if (!a) {
+        await w(1100);
+        if (stop) return;
+        setActief(null);
+        if (pos.s + 1 < scenes.length) setPos({ s: pos.s + 1, a: 0 });
+        else setKlaar(true);
+        return;
+      }
+      const doel = a.el || (a.veld ? `f-${a.veld}` : null);
+      if (doel) { setActief(doel); await w(520); if (stop) return; }
+      if (a.t === "klik") {
+        setDruk(true); await w(170); setDruk(false);
+        if (a.zet) zetV(s.id, a.zet);
+        await w(260);
+      } else if (a.t === "typ") {
+        for (let i = 1; i <= a.w.length; i++) {
+          if (stop) return;
+          zetV(s.id, { [a.veld]: a.w.slice(0, i) }, false);
+          await w(32);
+        }
+        await w(180);
+      } else if (a.t === "zet") {
+        zetV(s.id, a.v);
+        await w(520);
+      } else if (a.t === "toast") {
+        setActief(null);
+        setToast(a.w); await w(1500); setToast(null);
+      }
+      if (stop) return;
+      setPos((p) => (p.s === pos.s && p.a === pos.a ? { s: p.s, a: p.a + 1 } : p));
+    })();
+    return () => { stop = true; };
+  }, [pos, spelen, snel, klaar, scenes]);
+
+  React.useLayoutEffect(() => {
+    const root = win.current;
+    if (!root || !actief) return;
+    const el = root.querySelector(`[data-wc="${actief}"]`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const o = root.getBoundingClientRect();
+    setCur({ x: r.left - o.left + Math.min(r.width - 6, 28), y: r.top - o.top + r.height * 0.6 });
+  }, [actief, pos.s]);
+
+  const spring = (k) => {
+    const n = Math.max(0, Math.min(k, scenes.length));
+    setVals(Object.fromEntries(scenes.slice(0, n).map((x) => [x.id, eindstand(x)])));
+    setToast(null);
+    setActief(null);
+    setVerberg(false);
+    if (n >= scenes.length) { setPos({ s: scenes.length - 1, a: 0 }); setKlaar(true); setSpelen(false); return; }
+    setKlaar(false);
+    setPos({ s: n, a: 0 });
+  };
+  const toon = klaar ? scenes[scenes.length - 1] : sc;
+  const sv = vals[toon.id] || (klaar ? eindstand(toon) : {});
+  const totaal = scenes.reduce((n, x) => n + x.acties.length, 0);
+  const gedaan = klaar ? totaal : scenes.slice(0, pos.s).reduce((n, x) => n + x.acties.length, 0) + pos.a;
+
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === "Escape") sluit();
+      if (e.key === " ") { e.preventDefault(); setSpelen((x) => !x); }
+      if (e.key === "ArrowRight") spring(pos.s + 1);
+      if (e.key === "ArrowLeft") spring(pos.a > 0 ? pos.s : pos.s - 1);
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  });
+
+  return (
+    <div className="fixed inset-0 z-50 bg-[#05080de6] overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="WinCar-simulatie">
+      <div className="max-w-[1120px] mx-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-white">
+          <div>
+            <div className="hd font-bold text-[20px] leading-tight">Zo komt het dossier in WinCar</div>
+            <div className="text-[13px] text-[#b8c2cf]">Vertraagd afgespeeld · de bot doet dit in een paar seconden · simulatie</div>
+          </div>
+          <button className="btn" style={{ background: "#fff", color: "#111" }} onClick={sluit}><Ico n="x" s={18} /> Sluiten</button>
+        </div>
+
+        <div className="wcwrap">
+          <div className="wc" ref={win}>
+            <div className="wc-title">
+              <span className="wc-logo">W</span>
+              <span>WinCar · Autobedrijf Voorbeeld B.V. · Vestiging Hengelo</span>
+              <span className="wc-sim">Simulatie</span>
+              <span className="ml-auto opacity-70">— ▢ ✕</span>
+            </div>
+            <div className="wc-menu">
+              {WC_MENU.map((m) => (
+                <span key={m} data-wc={`menu-${m}`} className={`${toon.menu === m ? "on" : ""} ${actief === `menu-${m}` ? "hov" : ""}`}>{m}</span>
+              ))}
+            </div>
+            <div className="wc-body">
+              <div className="wc-side">
+                <div className="wc-side-h">{toon.menu}</div>
+                {scenes.map((x, i) => (
+                  <div key={x.id} className={`wc-side-i ${x.id === toon.id ? "on" : ""}`}>{x.titel}</div>
+                ))}
+                <div className="wc-side-h mt-4">Werkbak AutoFlow</div>
+                <div className="wc-side-i">{d.kenteken} · {kort(d.naam)}</div>
+              </div>
+              <div className="wc-content">
+                <WcScherm sc={toon} vals={sv} actief={actief} modus={modus} />
+              </div>
+            </div>
+            <div className="wc-status"><span>Gebruiker: AutoFlow-bot (namens J. Bosch)</span><span>{vandaag()}</span></div>
+            {toast && <div className="wc-toast rise">✓ {toast}</div>}
+            {!klaar && (
+              <div className={`wc-cur ${druk ? "druk" : ""}`} style={{ transform: `translate(${cur.x}px, ${cur.y}px)`, transitionDuration: `${450 / snel}ms` }} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#111" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+              </div>
+            )}
+            {klaar && !verberg && (
+              <div className="wc-eind rise">
+                <div className="wc-eind-k">
+                  <div className="hd text-[22px] font-bold">Alles staat in WinCar</div>
+                  <ul className="m-0 mt-2 pl-5 text-[14px]">
+                    {scenes.map((x) => <li key={x.id}>{x.titel} ✓</li>)}
+                  </ul>
+                  <div className="mt-3 flex gap-2 flex-wrap">
+                    <button className="btn btn-p" onClick={() => { spring(0); setSpelen(true); }}>Opnieuw afspelen</button>
+                    <button className="btn btn-g" onClick={() => setVerberg(true)}>Laatste scherm bekijken</button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-3 rounded-xl p-3 flex flex-wrap items-center gap-2" style={{ background: "#141a21", color: "#e7ebf0" }}>
+          <button className="btn" style={{ background: "#ffffff14", color: "#fff" }} onClick={() => spring(pos.a > 0 && !klaar ? pos.s : pos.s - 1)} aria-label="Vorige scène">◀◀</button>
+          <button className="btn" style={{ background: "#2a55e0", color: "#fff", minWidth: 110 }} onClick={() => (klaar ? (spring(0), setSpelen(true)) : setSpelen((x) => !x))}>
+            {klaar ? "Opnieuw" : spelen ? "Pauze" : "Afspelen"}
+          </button>
+          <button className="btn" style={{ background: "#ffffff14", color: "#fff" }} onClick={() => spring(pos.s + 1)} aria-label="Volgende scène">▶▶</button>
+          <button className="btn" style={{ background: "#ffffff14", color: "#fff" }} onClick={() => setSnel((x) => (x === 1 ? 2 : 1))}>{snel}×</button>
+          <div className="flex flex-wrap gap-1.5 ml-1">
+            {scenes.map((x, i) => (
+              <button key={x.id} className="btn" onClick={() => { spring(i); setSpelen(true); }}
+                style={{ minHeight: 36, padding: "0 12px", fontSize: 14, background: !klaar && i === pos.s ? "#fff" : i < pos.s || klaar ? "#16a34a33" : "#ffffff10", color: !klaar && i === pos.s ? "#111" : "#e7ebf0" }}>
+                {i + 1}. {x.titel}
+              </button>
+            ))}
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-[#ffffff1a] overflow-hidden mt-1">
+            <div className="h-full bg-[#4ade80] transition-all duration-300" style={{ width: `${(gedaan / totaal) * 100}%` }} />
+          </div>
+          <div className="text-[13px] text-[#9aa5b3]">Spatie = pauze · pijltjes = vorige/volgende scène · Esc = sluiten</div>
+        </div>
+      </div>
     </div>
   );
 }

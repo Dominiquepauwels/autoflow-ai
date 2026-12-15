@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:#e9ebee}
+body{width:1100px;height:720px;display:grid;place-items:center}
+.kaart{width:1012px;height:638px;border-radius:38px;position:relative;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#2a1e24;
+background:radial-gradient(circle at 78% 30%,#ffe7ef 0,#f7c9d6 40%,#eab3c3 100%);box-shadow:0 14px 40px #0003}
+.golf{position:absolute;inset:0;background:repeating-radial-gradient(circle at 20% 120%,#ffffff22 0 6px,#0000 6px 14px)}
+.top{position:absolute;left:44px;top:30px;right:44px;display:flex;justify-content:space-between;align-items:center}
+.titel{font:700 44px "Segoe UI";letter-spacing:6px;color:#7a2440}
+.sub{font-size:17px;color:#7a2440;margin-top:-4px}
+.nl{width:92px;height:64px;border-radius:50%;background:#123b8f;color:#fff;display:grid;place-items:center;font:700 30px "Segoe UI";border:3px solid #ffd200}
+.foto{position:absolute;left:44px;top:150px;width:250px;height:320px;border-radius:10px;background:linear-gradient(#cfd6de,#aeb8c4);overflow:hidden}
+.foto svg{width:100%;height:100%}
+.velden{position:absolute;left:330px;top:150px;right:40px;font-size:27px;line-height:1.38}
+.velden b{display:inline-block;width:52px;color:#7a2440;font-weight:700}
+.cat{position:absolute;left:330px;bottom:46px;font-size:24px}
+.cat span{display:inline-block;border:2px solid #7a2440;border-radius:8px;padding:2px 14px;margin-right:8px;font-weight:700;color:#7a2440}
+.handt{position:absolute;left:44px;bottom:60px;width:250px;border-top:1px solid #7a244088;white-space:nowrap;font:italic 24px "Segoe Script","Brush Script MT",cursive;color:#1f2f6b;padding-top:2px;text-align:center}
+.spec{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.spec div{transform:rotate(-18deg);font:800 150px "Segoe UI";letter-spacing:14px;color:#c8102e33;border:10px solid #c8102e33;padding:0 30px;border-radius:24px}
+.voet{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 19px "Segoe UI";color:#c8102e}
+</style>
+</head>
+<body>
+<div class="kaart">
+  <div class="golf"></div>
+  <div class="top">
+    <div><div class="titel">RIJBEWIJS</div><div class="sub">Model voor demonstratie · Koninkrijk der Nederlanden</div></div>
+    <div class="nl">NL</div>
+  </div>
+  <div class="foto"><svg viewBox="0 0 250 320"><circle cx="125" cy="120" r="62" fill="#8995a3"/><path d="M20 320c6-80 52-118 105-118s99 38 105 118z" fill="#8995a3"/></svg></div>
+  <div class="velden">
+    <div><b>1.</b>OUDE LUTTIKHUIS</div>
+    <div><b>2.</b>HENK</div>
+    <div><b>3.</b>03.02.1968 Almelo</div>
+    <div><b>4a.</b>21.03.2019 &nbsp; <b>4b.</b>21.03.2029</div>
+    <div><b>4c.</b>Burgemeester van Almelo</div>
+    <div><b>5.</b>4987654321</div>
+  </div>
+  <div class="cat"><b style="color:#7a2440">9.</b> <span>AM</span><span>B</span></div>
+  <div class="handt">H. Oude Luttikhuis</div>
+  <div class="spec"><div>SPECIMEN</div></div>
+  <div class="voet">VOORBEELD VOOR DEMO — GEEN GELDIG DOCUMENT</div>
+</div>
+</body>
+</html>
