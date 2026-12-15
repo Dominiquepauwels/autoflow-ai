@@ -1,0 +1,14 @@
+{
+  "name": "autoflow-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bouw": "node scripts/build.mjs AutoFlowAI.jsx index.html"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

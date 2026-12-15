@@ -122,11 +122,11 @@ const VELDEN = {
 /* ---------- voorbeelddata (fictief) ---------- */
 const DEMO = {
   verkoop: {
-    voertuig: { merk: "VOLKSWAGEN", model: "GOLF", bouwjaar: "2021", brandstof: "Benzine", apk: "14-03-2027", catalogusprijs: 34990, kleur: "GRIJS" },
-    dossier: { kenteken: "R-482-TK", meldcode: "4821", km: "48.210", regeling: "marge", prijs: "24.950", naam: "Sanne Kortenhoeven", adres: "Haaksbergerstraat 112", postcode: "7513 EK", plaats: "Enschede", rijbewijs: "5123456789", iban: "", email: "sanne.kortenhoeven@voorbeeld.nl" },
+    voertuig: { merk: "VOLKSWAGEN", model: "GOLF", bouwjaar: "2021", brandstof: "Benzine", apk: "01-03-2027", catalogusprijs: 33130, kleur: "ZWART" },
+    dossier: { kenteken: "K-705-SX", meldcode: "4821", km: "48.210", regeling: "marge", prijs: "24.950", naam: "Sanne Kortenhoeven", adres: "Haaksbergerstraat 112", postcode: "7513 EK", plaats: "Enschede", rijbewijs: "5123456789", iban: "", email: "sanne.kortenhoeven@voorbeeld.nl" },
     files: [
-      { naam: "Koopcontract_R482TK.pdf", grootte: 184320, soort: "contract" },
-      { naam: "Rijbewijs_koper.jpg", grootte: 912384, soort: "id" },
+      { naam: "Koopcontract_K705SX.pdf", grootte: 65400, soort: "contract" },
+      { naam: "Rijbewijs_koper_SPECIMEN.png", grootte: 478927, soort: "id" },
     ],
   },
   inkoop: {
@@ -145,12 +145,42 @@ const OFFLINE_VLOOT = [
   { merk: "SKODA", model: "OCTAVIA COMBI", bouwjaar: "2020", brandstof: "Benzine", apk: "17-06-2027", catalogusprijs: 32640 },
 ];
 
+/* Claude-extractie via eigen serverfunctie (sleutel blijft op de server) */
+const EXTRACT_URL = (typeof window !== "undefined" && window.AUTOFLOW_EXTRACT_URL) || "/api/extract";
+const VOORBEELDBESTANDEN = [
+  ["voorbeeld-documenten/Koopcontract_K705SX.pdf", "Koopcontract (PDF)"],
+  ["voorbeeld-documenten/Rijbewijs_koper_SPECIMEN.png", "Rijbewijs (specimen)"],
+];
+const leesBase64 = (f) =>
+  new Promise((ok, nok) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] || "");
+    r.onerror = () => nok(r.error);
+    r.readAsDataURL(f);
+  });
+async function claudeLeest(modus, files) {
+  const bestanden = await Promise.all(files.map(async (f) => ({ naam: f.name, type: f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : ""), data: await leesBase64(f) })));
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 90000);
+  try {
+    const r = await fetch(EXTRACT_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ modus, bestanden }), signal: ctrl.signal });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.ok) return { ok: false, bereikbaar: !!j, fout: (j && j.fout) || `Server ${r.status}` };
+    return j;
+  } catch (e) {
+    return { ok: false, bereikbaar: false, fout: "AI-extractie niet bereikbaar" };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 const leeg = () => ({
   plaat: "",
   voertuig: null,
   rdw: "idle", // idle | laden | live | offline | voorbeeld | fout
   rdwMsg: "",
   files: [],
+  ai: null, // { soort: 'claude' | 'simulatie' | 'fout', tekst, opmerkingen }
   dossier: { kenteken: "", meldcode: "", km: "", regeling: "marge", prijs: "", naam: "", adres: "", postcode: "", plaats: "", rijbewijs: "", iban: "", email: "" },
   bron: {},
   gecontroleerd: false,
@@ -330,22 +360,66 @@ export default function AutoFlowAI() {
     setFlash((f) => f + 1);
   };
 
-  const haal = async () => {
-    const m = modus;
-    const k = kaal(st[m].plaat);
+  const haal = async (m = modus, kenteken) => {
+    const k = kaal(kenteken ?? st[m].plaat);
     if (k.length !== 6) return zet(m, { rdw: "fout", rdwMsg: "Een Nederlands kenteken heeft 6 letters/cijfers." });
     zet(m, { rdw: "laden", rdwMsg: "" });
     const r = await haalRdw(k);
     if (r.status === "nietgevonden") return zet(m, { rdw: "fout", voertuig: null, rdwMsg: `Kenteken ${streepjes(k)} staat niet in het RDW-register.` });
-    zet(m, (x) => ({ rdw: r.status, voertuig: r.v, dossier: { ...x.dossier, kenteken: streepjes(k) }, bron: { ...x.bron, kenteken: "RDW" }, gecontroleerd: false }));
+    zet(m, (x) => ({ rdw: r.status, voertuig: r.v, plaat: k, dossier: { ...x.dossier, kenteken: streepjes(k) }, bron: { ...x.bron, kenteken: "RDW" }, gecontroleerd: false }));
   };
 
-  const bestanden = (lijst) => {
+  const bestanden = async (lijst) => {
     const m = modus;
-    const nieuw = [...lijst].slice(0, 4).map((f, i) => ({ id: `${Date.now()}-${i}`, naam: f.name, grootte: f.size, soort: soortVan(f.name), status: "lezen" }));
+    const echt = [...lijst].slice(0, 4);
+    const nieuw = echt.map((f, i) => ({ id: `${Date.now()}-${i}`, naam: f.name, grootte: f.size, soort: soortVan(f.name), status: "lezen" }));
     if (!nieuw.length) return;
-    zet(m, (x) => ({ files: [...x.files, ...nieuw] }));
-    setTimeout(() => {
+    zet(m, (x) => ({ files: [...x.files.filter((f) => f.status !== "fout"), ...nieuw], ai: null }));
+
+    const r = await claudeLeest(m, echt);
+    if (r.ok) {
+      const twijfel = new Set(r.twijfel || []);
+      let kenteken = "";
+      zet(m, (x) => {
+        const dd = { ...x.dossier };
+        const bb = { ...x.bron };
+        Object.entries(r.dossier || {}).forEach(([k, w]) => {
+          if (!w || !(k in dd) || x.bron[k] === "hand") return;
+          if (k === "regeling" && !["btw", "marge"].includes(w)) return;
+          dd[k] = k === "kenteken" ? streepjes(w) : w;
+          bb[k] = twijfel.has(k) ? "check" : "AI";
+        });
+        kenteken = kaal(dd.kenteken);
+        const gevonden = Object.values(r.dossier || {}).filter(Boolean).length;
+        return {
+          dossier: dd,
+          bron: bb,
+          plaat: kenteken || x.plaat,
+          gecontroleerd: false,
+          ai: { soort: "claude", tekst: `Claude las ${nieuw.length} document${nieuw.length > 1 ? "en" : ""} · ${gevonden} velden gevonden`, opmerkingen: (r.opmerkingen || []).slice(0, 3) },
+          files: x.files.map((f) => {
+            const i = nieuw.findIndex((n) => n.id === f.id);
+            if (i < 0) return f;
+            const doc = (r.documenten || [])[i];
+            return { ...f, status: "klaar", soort: doc && SOORTNAAM[doc.soort] ? doc.soort : f.soort };
+          }),
+        };
+      });
+      setFlash((f) => f + 1);
+      await wacht(50);
+      if (kenteken.length === 6) haal(m, kenteken);
+      return;
+    }
+
+    if (r.bereikbaar) {
+      // server bereikbaar maar fout (bv. geen API-sleutel): eerlijk melden, niets invullen
+      zet(m, (x) => ({ ai: { soort: "fout", tekst: r.fout }, files: x.files.map((f) => (nieuw.some((n) => n.id === f.id) ? { ...f, status: "fout" } : f)) }));
+      return;
+    }
+
+    // geen extractieserver (bv. statische hosting): simulatie met voorbeeldprofiel, duidelijk gelabeld
+    await wacht(900);
+    {
       zet(m, (x) => {
         const prof = DEMO[m].dossier;
         const dd = { ...x.dossier };
@@ -364,11 +438,12 @@ export default function AutoFlowAI() {
           bron: bb,
           plaat,
           gecontroleerd: false,
-          files: x.files.map((f) => (nieuw.some((n) => n.id === f.id) ? { ...f, status: "klaar", velden: velden_per_soort(f.soort, m).length } : f)),
+          ai: { soort: "simulatie", tekst: "AI-extractie niet beschikbaar op deze hosting · voorbeeldgegevens ingevuld" },
+          files: x.files.map((f) => (nieuw.some((n) => n.id === f.id) ? { ...f, status: "sim" } : f)),
         };
       });
       setFlash((f) => f + 1);
-    }, 1600);
+    }
   };
 
   const controleer = (v) =>
@@ -499,14 +574,36 @@ export default function AutoFlowAI() {
                     </div>
                   </div>
                   {f.status === "lezen" ? (
-                    <span className="bdg b-blue"><Spinner s={12} /> AI leest…</span>
+                    <span className="bdg b-blue"><Spinner s={12} /> Claude leest…</span>
+                  ) : f.status === "sim" ? (
+                    <span className="bdg b-warn">Simulatie</span>
+                  ) : f.status === "fout" ? (
+                    <span className="bdg b-warn">Niet gelezen</span>
                   ) : (
-                    <span className="bdg b-ok"><Ico n="check" s={12} w={3} /> {f.velden} velden</span>
+                    <span className="bdg b-ok"><Ico n="check" s={12} w={3} /> {f.velden ? `${f.velden} velden` : "Gelezen"}</span>
                   )}
                 </li>
               ))}
             </ul>
           )}
+
+          {s.ai && (
+            <div className={`rounded-xl p-3 text-[14px] rise ${s.ai.soort === "claude" ? "b-ok" : "b-warn"}`}>
+              <div className="font-semibold">{s.ai.tekst}</div>
+              {s.ai.opmerkingen && s.ai.opmerkingen.length > 0 && (
+                <ul className="m-0 mt-1 pl-5 text-[13px] font-medium" style={{ color: "var(--ink)" }}>
+                  {s.ai.opmerkingen.map((o, i) => <li key={i}>{o}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+
+          <div className="text-[13px] mut -mt-2">
+            Voorbeeldbestanden:{" "}
+            {VOORBEELDBESTANDEN.map(([href, label], i) => (
+              <span key={href}>{i ? " · " : ""}<a href={href} target="_blank" rel="noreferrer" className="underline" style={{ color: "var(--blue)" }}>{label}</a></span>
+            ))}
+          </div>
 
           <div>
             <label htmlFor="plaat" className="block font-semibold mb-2">Live kenteken-zoeker</label>
@@ -529,7 +626,7 @@ export default function AutoFlowAI() {
                 autoComplete="off"
               />
             </div>
-            <button className="btn btn-p w-full mt-3" onClick={haal} disabled={s.rdw === "laden"}>
+            <button className="btn btn-p w-full mt-3" onClick={() => haal()} disabled={s.rdw === "laden"}>
               {s.rdw === "laden" ? <Spinner /> : <Ico n="db" s={18} />} Haal RDW-data op
             </button>
             {s.rdw === "fout" && <div className="err mt-2">{s.rdwMsg}</div>}
@@ -716,7 +813,7 @@ export default function AutoFlowAI() {
       </main>
 
       <footer className="max-w-[1320px] mx-auto px-4 sm:px-6 pb-6 text-[13px] mut">
-        Demo-omgeving · kentekengegevens komen live uit RDW Open Data; AI-extractie en de handelingen in RDW-portaal, ORB en WinCar worden in deze demo gesimuleerd · voorbeeld-dossiers zijn fictief.
+        Demo-omgeving · kentekengegevens komen live uit RDW Open Data en documenten worden door Claude uitgelezen; de handelingen in RDW-portaal, ORB en WinCar worden in deze demo gesimuleerd · voorbeeld-dossiers zijn fictief.
       </footer>
 
       {doc && s.run.codes && (
